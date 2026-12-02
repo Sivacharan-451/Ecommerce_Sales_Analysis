@@ -1,0 +1,14 @@
+
+# Environment variables and credentials
+.env
+.env.*
+
+
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Data files
+data/raw/*
+data/processed/*
