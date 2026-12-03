@@ -1,14 +1,8 @@
 
-
 CREATE DATABASE IF NOT EXISTS ecommerce_analysis;
-
 USE ecommerce_analysis;
 
-
--- =====================================================
--- 1. CREATE TABLE
--- =====================================================
-
+-- Create sales table
 CREATE TABLE IF NOT EXISTS ecommerce_sales (
     InvoiceNo VARCHAR(20),
     StockCode VARCHAR(20),
@@ -26,25 +20,15 @@ CREATE TABLE IF NOT EXISTS ecommerce_sales (
     YearMonth VARCHAR(7)
 );
 
-
--- =====================================================
--- 2. VERIFY DATA
--- =====================================================
-
--- Total records
+-- Check the imported data
 SELECT COUNT(*) AS total_records
 FROM ecommerce_sales;
 
-
--- Display first 10 records
 SELECT *
 FROM ecommerce_sales
 LIMIT 10;
 
-
--- Check table structure
 DESCRIBE ecommerce_sales;
-
 
 -- Check missing values
 SELECT
@@ -59,15 +43,7 @@ SELECT
 FROM ecommerce_sales;
 
 
--- =====================================================
--- PHASE 5: SQL BUSINESS ANALYSIS
--- =====================================================
-
-
--- =====================================================
--- 3. OVERALL SALES PERFORMANCE
--- =====================================================
-
+-- Overall sales performance
 SELECT
     ROUND(SUM(Revenue), 2) AS total_revenue,
     SUM(Quantity) AS total_quantity,
@@ -77,10 +53,7 @@ SELECT
 FROM ecommerce_sales;
 
 
--- =====================================================
--- 4. MONTHLY REVENUE ANALYSIS
--- =====================================================
-
+-- Monthly revenue
 SELECT
     YearMonth,
     ROUND(SUM(Revenue), 2) AS monthly_revenue
@@ -89,10 +62,7 @@ GROUP BY YearMonth
 ORDER BY YearMonth;
 
 
--- =====================================================
--- 5. MONTHLY SALES QUANTITY
--- =====================================================
-
+-- Monthly quantity sold
 SELECT
     YearMonth,
     SUM(Quantity) AS monthly_quantity
@@ -101,10 +71,7 @@ GROUP BY YearMonth
 ORDER BY YearMonth;
 
 
--- =====================================================
--- 6. TOP 10 PRODUCTS BY REVENUE
--- =====================================================
-
+-- Top 10 products by revenue
 SELECT
     StockCode,
     Description,
@@ -115,10 +82,7 @@ ORDER BY total_revenue DESC
 LIMIT 10;
 
 
--- =====================================================
--- 7. TOP 10 PRODUCTS BY QUANTITY
--- =====================================================
-
+-- Top 10 products by quantity
 SELECT
     StockCode,
     Description,
@@ -129,10 +93,7 @@ ORDER BY total_quantity DESC
 LIMIT 10;
 
 
--- =====================================================
--- 8. COUNTRY-WISE REVENUE
--- =====================================================
-
+-- Revenue by country
 SELECT
     Country,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -141,10 +102,7 @@ GROUP BY Country
 ORDER BY total_revenue DESC;
 
 
--- =====================================================
--- 9. TOP 5 COUNTRIES BY REVENUE
--- =====================================================
-
+-- Top 5 countries by revenue
 SELECT
     Country,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -154,10 +112,7 @@ ORDER BY total_revenue DESC
 LIMIT 5;
 
 
--- =====================================================
--- 10. CUSTOMER REVENUE ANALYSIS
--- =====================================================
-
+-- Top 10 customers by revenue
 SELECT
     CustomerID,
     ROUND(SUM(Revenue), 2) AS customer_revenue
@@ -168,10 +123,7 @@ ORDER BY customer_revenue DESC
 LIMIT 10;
 
 
--- =====================================================
--- 11. CUSTOMER PURCHASE FREQUENCY
--- =====================================================
-
+-- Customer purchase frequency
 SELECT
     CustomerID,
     COUNT(DISTINCT InvoiceNo) AS purchase_frequency
@@ -182,23 +134,16 @@ ORDER BY purchase_frequency DESC
 LIMIT 10;
 
 
--- =====================================================
--- 12. AVERAGE ORDER VALUE
--- =====================================================
-
+-- Average order value
 SELECT
     ROUND(
-        SUM(Revenue) /
-        NULLIF(COUNT(DISTINCT InvoiceNo), 0),
+        SUM(Revenue) / NULLIF(COUNT(DISTINCT InvoiceNo), 0),
         2
     ) AS average_order_value
 FROM ecommerce_sales;
 
 
--- =====================================================
--- 13. DAILY REVENUE ANALYSIS
--- =====================================================
-
+-- Daily revenue
 SELECT
     DATE(InvoiceDate) AS sales_date,
     ROUND(SUM(Revenue), 2) AS daily_revenue
@@ -207,10 +152,7 @@ GROUP BY DATE(InvoiceDate)
 ORDER BY sales_date;
 
 
--- =====================================================
--- 14. TRANSACTION TYPE ANALYSIS
--- =====================================================
-
+-- Transaction type analysis
 SELECT
     TransactionType,
     COUNT(*) AS total_records,
@@ -220,40 +162,28 @@ FROM ecommerce_sales
 GROUP BY TransactionType;
 
 
--- =====================================================
--- 15. RETURN / CANCELLATION ANALYSIS
--- =====================================================
-
+-- Returns and cancellations
 SELECT
     TransactionType,
     COUNT(DISTINCT InvoiceNo) AS total_invoices,
     SUM(ABS(Quantity)) AS returned_quantity,
     ROUND(SUM(ABS(Revenue)), 2) AS return_value
 FROM ecommerce_sales
-WHERE TransactionType IN (
-    'Return/Cancellation',
-    'Cancellation'
-)
+WHERE TransactionType IN ('Return/Cancellation', 'Cancellation')
 GROUP BY TransactionType;
 
 
--- =====================================================
--- 16. SALES BY MONTH NAME
--- =====================================================
-
+-- Revenue by month
 SELECT
-    Month,
+    `Month`,
     MonthName,
     ROUND(SUM(Revenue), 2) AS monthly_revenue
 FROM ecommerce_sales
-GROUP BY Month, MonthName
-ORDER BY Month;
+GROUP BY `Month`, MonthName
+ORDER BY `Month`;
 
 
--- =====================================================
--- 17. REVENUE BY YEAR
--- =====================================================
-
+-- Yearly revenue
 SELECT
     `Year`,
     ROUND(SUM(Revenue), 2) AS yearly_revenue
@@ -262,10 +192,7 @@ GROUP BY `Year`
 ORDER BY `Year`;
 
 
--- =====================================================
--- 18. PRODUCT AVERAGE SELLING PRICE
--- =====================================================
-
+-- Average selling price by product
 SELECT
     StockCode,
     Description,
@@ -275,10 +202,7 @@ GROUP BY StockCode, Description
 ORDER BY average_price DESC;
 
 
--- =====================================================
--- 19. CUSTOMERS WITH HIGHEST NET REVENUE
--- =====================================================
-
+-- Top customers by net revenue
 SELECT
     CustomerID,
     ROUND(SUM(Revenue), 2) AS net_revenue
@@ -290,10 +214,7 @@ ORDER BY net_revenue DESC
 LIMIT 10;
 
 
--- =====================================================
--- 20. SALES PERFORMANCE BY TRANSACTION TYPE
--- =====================================================
-
+-- Sales performance by transaction type
 SELECT
     TransactionType,
     ROUND(SUM(Revenue), 2) AS revenue,
@@ -304,19 +225,13 @@ GROUP BY TransactionType
 ORDER BY revenue DESC;
 
 
--- =====================================================
--- 21. REVENUE CONTRIBUTION BY COUNTRY
--- =====================================================
-
+-- Country-wise revenue contribution
 SELECT
     Country,
     ROUND(SUM(Revenue), 2) AS country_revenue,
     ROUND(
         SUM(Revenue) * 100 /
-        NULLIF(
-            (SELECT SUM(Revenue) FROM ecommerce_sales),
-            0
-        ),
+        NULLIF((SELECT SUM(Revenue) FROM ecommerce_sales), 0),
         2
     ) AS revenue_percentage
 FROM ecommerce_sales
@@ -324,20 +239,14 @@ GROUP BY Country
 ORDER BY country_revenue DESC;
 
 
--- =====================================================
--- 22. REVENUE CONTRIBUTION BY PRODUCT
--- =====================================================
-
+-- Product-wise revenue contribution
 SELECT
     StockCode,
     Description,
     ROUND(SUM(Revenue), 2) AS product_revenue,
     ROUND(
         SUM(Revenue) * 100 /
-        NULLIF(
-            (SELECT SUM(Revenue) FROM ecommerce_sales),
-            0
-        ),
+        NULLIF((SELECT SUM(Revenue) FROM ecommerce_sales), 0),
         2
     ) AS revenue_percentage
 FROM ecommerce_sales
@@ -345,10 +254,7 @@ GROUP BY StockCode, Description
 ORDER BY product_revenue DESC;
 
 
--- =====================================================
--- 23. FINAL DATABASE CHECK
--- =====================================================
-
+-- Final database summary
 SELECT
     COUNT(*) AS total_records,
     ROUND(SUM(Revenue), 2) AS net_revenue,
@@ -356,8 +262,3 @@ SELECT
     COUNT(DISTINCT StockCode) AS unique_products,
     COUNT(DISTINCT Country) AS countries
 FROM ecommerce_sales;
-
-
--- =====================================================
--- END OF E-COMMERCE SALES ANALYSIS
--- =====================================================

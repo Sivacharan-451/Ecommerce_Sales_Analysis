@@ -2,161 +2,73 @@
 import pandas as pd
 import numpy as np
 
-# -----------------------------------
-# 1. Load Dataset
-# -----------------------------------
-
+# Load the dataset
 file_path = "data/raw/ecommerce_sales_1000_records.csv"
-
 df = pd.read_csv(file_path)
 
-print("\n========== DATASET LOADED ==========")
+print("\n--- Dataset Information ---")
 print("Dataset loaded successfully!")
+print("Rows:", df.shape[0])
+print("Columns:", df.shape[1])
 
-
-# -----------------------------------
-# 2. Dataset Shape
-# -----------------------------------
-
-print("\n========== DATASET SHAPE ==========")
-
-print("Total Rows:", df.shape[0])
-print("Total Columns:", df.shape[1])
-
-
-# -----------------------------------
-# 3. Column Names
-# -----------------------------------
-
-print("\n========== COLUMN NAMES ==========")
-
+# Display basic information
+print("\n--- Column Names ---")
 print(df.columns.tolist())
 
-
-# -----------------------------------
-# 4. First 5 Records
-# -----------------------------------
-
-print("\n========== FIRST 5 RECORDS ==========")
-
+print("\n--- First 5 Records ---")
 print(df.head())
 
-
-# -----------------------------------
-# 5. Data Types
-# -----------------------------------
-
-print("\n========== DATA TYPES ==========")
-
+print("\n--- Data Types ---")
 print(df.dtypes)
 
-
-# -----------------------------------
-# 6. Missing Values
-# -----------------------------------
-
-print("\n========== MISSING VALUES ==========")
-
+# Check data quality
+print("\n--- Missing Values ---")
 print(df.isnull().sum())
 
+print("\n--- Duplicate Records ---")
+print("Total duplicates:", df.duplicated().sum())
 
-# -----------------------------------
-# 7. Duplicate Records
-# -----------------------------------
-
-print("\n========== DUPLICATE RECORDS ==========")
-
-print("Total Duplicates:", df.duplicated().sum())
-
-
-# -----------------------------------
-# 8. Statistical Summary
-# -----------------------------------
-
-print("\n========== STATISTICAL SUMMARY ==========")
-
+# Statistical summary
+print("\n--- Statistical Summary ---")
 print(df.describe())
 
-
-# -----------------------------------
-# 9. Date Range
-# -----------------------------------
-
+# Convert invoice date into datetime format
 df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
 
-print("\n========== DATE RANGE ==========")
-
+print("\n--- Invoice Date Range ---")
 print("Start Date:", df["InvoiceDate"].min())
 print("End Date:", df["InvoiceDate"].max())
 
-
-# -----------------------------------
-# 10. Negative Quantities
-# -----------------------------------
-
-print("\n========== NEGATIVE QUANTITIES ==========")
+# Check invalid quantities and prices
+print("\n--- Data Validation ---")
 
 negative_quantity = df[df["Quantity"] < 0]
-
-print("Negative Quantity Records:", len(negative_quantity))
-
-
-# -----------------------------------
-# 11. Zero or Negative Prices
-# -----------------------------------
-
-print("\n========== INVALID PRICES ==========")
-
 invalid_prices = df[df["UnitPrice"] <= 0]
 
-print("Invalid Price Records:", len(invalid_prices))
+print("Negative quantity records:", len(negative_quantity))
+print("Invalid price records:", len(invalid_prices))
 
+# Customer analysis
+print("\n--- Customer Analysis ---")
+print("Unique customers:", df["CustomerID"].nunique())
+print("Missing customer IDs:", df["CustomerID"].isnull().sum())
 
-# -----------------------------------
-# 12. Unique Customers
-# -----------------------------------
+# Product analysis
+print("\n--- Product Analysis ---")
+print("Unique products:", df["StockCode"].nunique())
 
-print("\n========== CUSTOMER ANALYSIS ==========")
+# Country analysis
+print("\n--- Country Analysis ---")
+print("Unique countries:", df["Country"].nunique())
 
-print("Unique Customers:", df["CustomerID"].nunique())
-
-print("Missing Customer IDs:", df["CustomerID"].isnull().sum())
-
-
-# -----------------------------------
-# 13. Unique Products
-# -----------------------------------
-
-print("\n========== PRODUCT ANALYSIS ==========")
-
-print("Unique Products:", df["StockCode"].nunique())
-
-
-# -----------------------------------
-# 14. Unique Countries
-# -----------------------------------
-
-print("\n========== COUNTRY ANALYSIS ==========")
-
-print("Unique Countries:", df["Country"].nunique())
-
-
-# -----------------------------------
-# 15. Preliminary Revenue
-# -----------------------------------
-
+# Calculate revenue
 df["Revenue"] = df["Quantity"] * df["UnitPrice"]
 
-print("\n========== PRELIMINARY REVENUE ==========")
+print("\n--- Preliminary Revenue ---")
+print("Total revenue:", round(df["Revenue"].sum(), 2))
 
-print("Total Revenue:", round(df["Revenue"].sum(), 2))
-
-
-# -----------------------------------
-# 16. Top 5 Products by Quantity
-# -----------------------------------
-
-print("\n========== TOP 5 PRODUCTS ==========")
+# Find top 5 products by quantity sold
+print("\n--- Top 5 Products by Quantity ---")
 
 top_products = (
     df.groupby("Description")["Quantity"]
@@ -167,12 +79,8 @@ top_products = (
 
 print(top_products)
 
-
-# -----------------------------------
-# 17. Top 5 Countries by Revenue
-# -----------------------------------
-
-print("\n========== TOP 5 COUNTRIES ==========")
+# Find top 5 countries by revenue
+print("\n--- Top 5 Countries by Revenue ---")
 
 top_countries = (
     df.groupby("Country")["Revenue"]
@@ -183,9 +91,4 @@ top_countries = (
 
 print(top_countries)
 
-
-# -----------------------------------
-# 18. Exploration Completed
-# -----------------------------------
-
-print("\n========== EXPLORATION COMPLETED ==========")
+print("\n--- Data Exploration Completed ---")
