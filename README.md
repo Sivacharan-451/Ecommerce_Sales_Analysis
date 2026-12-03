@@ -25,14 +25,6 @@ This project analyzes e-commerce sales data to identify sales trends, customer b
 4. Data Visualization
 5. Business Insights and Conclusions
 
-## How to Run
-1. Clone this repository.
-2. Install the required libraries:
-   ```bash
-   pip install pandas numpy matplotlib seaborn jupyter
-   ```
-3. Open the Jupyter Notebook.
-4. Run the cells to perform the analysis.
 
 ## Conclusion
 The project provides meaningful insights into e-commerce sales performance, helping businesses identify trends, improve sales strategies, and make better decisions.
