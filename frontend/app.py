@@ -8,7 +8,7 @@ from data_loader import load_sales_data
 
 # Page configuration
 st.set_page_config(
-    page_title="E-commerce Analytics",
+    page_title="Shoplytics-E-commerce Sales Analytics",
     page_icon="🛒",
     layout="wide"
 )
@@ -51,7 +51,7 @@ page = st.sidebar.radio(
 
 
 # Dashboard title
-st.title("🛒 E-commerce Sales & Customer Analysis")
+st.title("🛒 Shoplytics -- E-commerce Sales Analytics")
 
 st.write(
     "Analyze sales performance, products, customers, "
